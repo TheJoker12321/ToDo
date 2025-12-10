@@ -15,6 +15,15 @@ function createToDo(status, mission) {
     }
 }
 
+function updateToDo(id, key, value) {
+    if (!(key in dataList[0])){
+        throw new Error("key not found");
+    }
+    let find = dataList.find((obj) => obj.id === id)
+    find[key] = value
+    dataList.splice(dataList.indexOf(find), 1, find)    
+}
+
 function addToDo(ToDoObj) {
     dataList.push(ToDoObj)
 }
@@ -58,6 +67,7 @@ function searchByName(nameMission) {
 
 export {createToDo, 
         addToDo,
+        updateToDo,
         dataList,
         deleteToDo,
         searchByName,

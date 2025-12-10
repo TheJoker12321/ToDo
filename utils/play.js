@@ -4,7 +4,8 @@ import {createToDo,
         deleteToDo,
         searchByName,
         sortedListByDate,
-        sortedListByStatus} from './funcManage.js'
+        sortedListByStatus,
+        updateToDo} from './funcManage.js'
 
 import readline from 'readline-sync'
 
@@ -21,6 +22,7 @@ function play() {
 4. Sorted by creation date from oldest to newest
 5. Organized by action status ['New', 'In action', 'Done']
 6. Search by task name
+7. update value by key and id
 0. Exit`);
         
 
@@ -57,6 +59,15 @@ function play() {
                 let missionName = readline.question("write the mission name you want to find: ")
                 searchByName(missionName)
                 break
+
+            case 7:
+                id = readline.question("write the id of ToDo you want to change: ")
+                let key = readline.question("write the key you want to change: ")
+                let value = readline.question("write the value you want to update: ")
+                updateToDo(id, key, value)
+                break
+
+
             case 0:
                 flag = false
         }
